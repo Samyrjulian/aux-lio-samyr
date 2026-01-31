@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a0033 0%, #000 80%);
+        }
+
+        .particle {
+            position: absolute;
+            background: #7b2cbf;
+            border-radius: 50%;
+            opacity: 0.4;
+            filter: blur(1px);
+            animation: moveUp 8s linear infinite;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(110vh); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        .menu-card {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 15px;
+            border: 2px solid #7b2cbf;
+            position: relative;
+            padding-bottom: 30px;
+            box-shadow: 0 0 25px rgba(123, 44, 191, 0.4);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(20, 0, 40, 0.8);
+            border-bottom: 2px solid #7b2cbf;
+            border-radius: 13px 13px 0 0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 900;
+            color: #555;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active {
+            color: #9d4edd;
+            background: #000;
+            border-bottom: 3px solid #9d4edd;
+        }
+
+        .tab-content { padding: 15px; display: none; min-height: 400px; }
+        .tab-content.active { display: block; }
+
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(123, 44, 191, 0.1);
+        }
+
+        .checkbox-container {
+            display: block;
+            position: relative;
+            padding-left: 35px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #ddd;
+            width: 100%;
+        }
+
+        .checkbox-container input { position: absolute; opacity: 0; }
+
+        .checkmark {
+            position: absolute;
+            top: 0; left: 0;
+            height: 20px; width: 20px;
+            background-color: transparent;
+            border-radius: 4px;
+            border: 2px solid #7b2cbf;
+        }
+
+        .checkbox-container input:checked ~ .checkmark { border-color: #9d4edd; box-shadow: 0 0 8px #9d4edd; }
+
+        .checkmark:after {
+            content: "✔";
+            position: absolute;
+            display: none;
+            left: 3px; top: -2px;
+            color: #9d4edd;
+            font-size: 14px;
+        }
+
+        .checkbox-container input:checked ~ .checkmark:after { display: block; }
+
+        .range-container { margin-top: 15px; padding-top: 10px; border-top: 1px solid #333; }
+        .range-header { display: flex; justify-content: space-between; font-size: 10px; color: #9d4edd; margin-bottom: 5px; font-weight: bold; text-transform: uppercase; }
+        
+        input[type=range] { width: 100%; -webkit-appearance: none; background: #222; height: 4px; border-radius: 5px; outline: none; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: #7b2cbf; border-radius: 50%; cursor: pointer; box-shadow: 0 0 10px #7b2cbf; }
+
+        .btn-inject {
+            width: 100%;
+            background: linear-gradient(45deg, #5a189a, #7b2cbf);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 11px;
+            margin-top: 15px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .footer-credit { position: absolute; bottom: 8px; right: 12px; font-size: 9px; color: #444; font-weight: bold; }
+
+        .info-page { text-align: center; padding-top: 20px; }
+        .info-title { color: #9d4edd; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+        .info-body { font-size: 13px; color: #ccc; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation" id="bg"></div>
+
+    <div class="menu-card">
+        <div class="tabs">
+            <div class="tab-btn active" onclick="openTab(event, 'funcoes')">Funções</div>
+            <div class="tab-btn" onclick="openTab(event, 'info')">Info</div>
+        </div>
+
+        <div id="funcoes" class="tab-content active">
+            <div class="list">
+                <div class="item"><label class="checkbox-container">Ativar Auxílio de Mira<input type="checkbox" class="opt" data-name="Auxílio de Mira"><span class="checkmark"></span></label></div>
+                <div class="item"><label class="checkbox-container">Ativar Precisão<input type="checkbox" class="opt" data-name="Ativar Precisão"><span class="checkmark"></span></label></div>
+                <div class="item"><label class="checkbox-container">Ativar FPS<input type="checkbox" class="opt" data-name="Ativar FPS"><span class="checkmark"></span></label></div>
+                <div class="item"><label class="checkbox-container">Precisão Aumentada<input type="checkbox" class="opt" data-name="Precisão Aumentada (.so)"><span class="checkmark"></span></label></div>
+                <div class="item"><label class="checkbox-container">Reduzir Recuo<input type="checkbox" class="opt" data-name="Reduzir Recuo (.so)"><span class="checkmark"></span></label></div>
+                <div class="item"><label class="checkbox-container">Remover Input Lag<input type="checkbox" class="opt" data-name="Remover Input Lag (.so)"><span class="checkmark"></span></label></div>
+                <div class="item"><label class="checkbox-container">Precision Aim<input type="checkbox" class="opt" data-name="Precision Aim (.so)"><span class="checkmark"></span></label></div>
+                <div class="item"><label class="checkbox-container">Precision Lock<input type="checkbox" class="opt" data-name="Precision Lock (.so)"><span class="checkmark"></span></label></div>
+            </div>
+
+            <div class="range-container">
+                <div class="range-group">
+                    <div class="range-header"><span>Ajuste Precisão</span><span id="val-prec">5</span></div>
+                    <input type="range" id="range-prec" min="0" max="10" value="5" oninput="document.getElementById('val-prec').innerText = this.value">
+                </div>
+                <div class="range-group">
+                    <div class="range-header"><span>Otimizar FPS</span><span id="val-fps">60</span></div>
+                    <input type="range" id="range-fps" min="60" max="120" value="60" oninput="document.getElementById('val-fps').innerText = this.value">
+                </div>
+            </div>
+            <button class="btn-inject" onclick="inject()">INJETAR FUNÇÕES NO JOGO</button>
+        </div>
+
+        <div id="info" class="tab-content">
+            <div class="info-page">
+                <div class="info-title">INFORMAÇÕES</div>
+                <div class="info-body">
+                    <p>Bem-vindo ao Painel SAMYR</p>
+                    <p>Ajuste suas opções e clique em INJETAR para aplicar, após aplicar minimize e abra o jogo.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-credit">@SAMYR</div>
+    </div>
+
+    <script>
+        // Animação de fundo
+        const bg = document.getElementById('bg');
+        for (let i = 0; i < 15; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            let size = Math.random() * 4 + 2 + 'px';
+            p.style.width = size; p.style.height = size;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDelay = Math.random() * 8 + 's';
+            bg.appendChild(p);
+        }
+
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) tablinks[i].classList.remove("active");
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.classList.add("active");
+        }
+
+        function inject() {
+            let activeOpts = [];
+            document.querySelectorAll('.opt:checked').forEach(el => {
+                activeOpts.push("• " + el.getAttribute('data-name'));
+            });
+
+            let precValue = document.getElementById('range-prec').value;
+            let fpsValue = document.getElementById('range-fps').value;
+
+            activeOpts.push("• Nível de Precisão: " + precValue + "/10");
+            activeOpts.push("• Otimização FPS: " + fpsValue);
+
+            if (activeOpts.length <= 2 && !document.querySelector('.opt:checked')) {
+                alert("Selecione ao menos uma função!");
+            } else {
+                alert("Funções injetadas!\n\n" + activeOpts.join("\n"));
+            }
+        }
+    </script>
+</body>
+</html>
